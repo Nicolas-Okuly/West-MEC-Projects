@@ -1,0 +1,28 @@
+[
+  {
+    "name": "The Bulk",
+    "realName": "Farcas Bulkmear",
+    "superPower": "Super Strength",
+    "powerLevel": "4",
+    "secretId": false,
+    "id": 1
+  },
+
+  {
+    "name": "The Red Son",
+    "realName": "Kal L",
+    "superPower": "Laser Vision",
+    "powerLevel": "8",
+    "secretId": false,
+    "id": 2
+  },
+
+  {
+    "name": "Captain Mexico",
+    "realName": "Andreas Guardo",
+    "superPower": "Frost Breath",
+    "powerLevel": "8",
+    "secretId": true,
+    "id": 3
+  }
+]

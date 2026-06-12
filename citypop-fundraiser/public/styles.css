@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+
+.container {
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    background-color: #FEFEEB;
+}
+.student-poster {
+    background-color: #74241B;
+    color: #FEFEEB;
+    border-radius: 20px;
+    border: 2px solid #FEFEEB;
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    height: 100%;
+    width: 100%;
+    font-size: 1em;
+    margin: 0.5em;
+
+}
+
+.student-poster:hover {
+    background-color: #FEFEEB;
+    color: #74241B;
+    border: 2px solid #74241B;
+    cursor: pointer;
+
+}
+
+table {
+    width: 50%;
+    padding: 1em;
+    border-collapse: collapse;
+    margin: 0 auto;
+}
+
+tr{
+    border: 1px solid #74241B;
+    height: 2em;
+}
+
+
+.student-col, .poster-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2em;
+}
+
+.link-col {
+    text-align: center;
+}
+
+.link-col > a {
+    color: #513D3F;
+}
+
+tr:hover {
+    background-color: #74241B;
+    color:#EDFBFC;
+    border: 2px solid #F17105;
+}
+
+tr:hover > td > a {
+    color:#EDFBFC;
+    text-decoration: none;
+}
+
+th {
+    background-color: #74241B;
+    color: #EDFBFC;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    place-items: center;
+    color:#74241B;
+    margin: 10px;
+}
+
+.header > h1 {
+    font-size: 3em;
+}
+
+.header > p {
+    font-size: 2em;
+}
+
+.general {
+    background-color: #74241B;
+    padding: 2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.general > a {
+    color: #EDFBFC;
+    text-decoration: none;
+}
+
+.general > a:hover {
+    text-decoration: underline;
+}

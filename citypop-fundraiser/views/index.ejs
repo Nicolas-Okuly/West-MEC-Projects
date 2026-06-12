@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Students</title>
+    <link rel="stylesheet" type="text/css" href="../styles.css">
+  </head>
+  <body>
+    <div class="container">
+    <div class="general">
+    <img src="../SVGs/link.svg" style="width: 3em; height: 3em">
+    <a href="https://citypopfundraising.com/48153284">
+      <h1>General Sales Link (Goes to FBLA club competition costs)</h1>
+    </a>
+    </div>
+    <div class="header">
+    <h1>Student Sales Links</h1>
+    <p>Purchase from individual students</p>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>URL</th>
+          <th>Poster</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% students.forEach(student => { %>
+        <tr>
+          <td class="student-col"><%= student.name %></td>
+          <td class="link-col">
+            <a href="<%= student.url %>" target="_blank"><%= student.url %></a>
+          </td>
+          <td class="poster-col">
+            <button class="student-poster"
+              onclick="getPoster('<%= student.name %>', '<%= student.url %>')"
+            >
+              View Poster
+            </button>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+
+    <!-- Modal for displaying poster -->
+    <div id="posterModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div id="posterContainer"></div>
+      </div>
+    </div>
+
+    <script>
+      async function getPoster(name, url) {
+        const button = event.target;
+        button.disabled = true;
+        button.textContent = "Loading...";
+
+        try {
+          const response = await fetch("http://localhost:5000/get-poster", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              name: name,
+              url: url,
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to fetch poster");
+          }
+
+          const svgText = await response.text();
+
+          // Parse the SVG to ensure it's valid
+          const parser = new DOMParser();
+          const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
+
+          // Check for parsing errors
+          const parserError = svgDoc.querySelector("parsererror");
+          if (parserError) {
+            throw new Error("Invalid SVG: " + parserError.textContent);
+          }
+
+          const posterContainer = document.getElementById("posterContainer");
+          posterContainer.innerHTML = "";
+          posterContainer.appendChild(svgDoc.documentElement);
+          document.getElementById("posterModal").style.display = "block";
+        } catch (error) {
+          console.error("Error fetching poster:", error);
+          alert(
+            "Failed to load poster. Please try again. Error: " + error.message,
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = "View Poster";
+        }
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("posterModal");
+        const posterContainer = document.getElementById("posterContainer");
+
+        posterContainer.innerHTML = "";
+        modal.style.display = "none";
+      }
+
+      // Close modal when clicking outside of it
+      window.onclick = function (event) {
+        const modal = document.getElementById("posterModal");
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+    </script>
+    </div>
+  </body>
+</html>
+
